@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Display Antrian RS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDYdOT6ePT1r_inKyy1mjVZ6V9CE2Ft9IU",
+      authDomain: "datanomorantrain.firebaseapp.com",
+      databaseURL: "https://datanomorantrain-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "datanomorantrain",
+      storageBucket: "datanomorantrain.appspot.com",
+      messagingSenderId: "417992272298",
+      appId: "1:417992272298:web:c858b9110f8e0dbfbee3d3"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const antrianRef = ref(db, 'antrian');
+
+    onValue(antrianRef, (snapshot) => {
+      const data = snapshot.val();
+      if (data) {
+        document.getElementById("layanan").textContent = data.layanan;
+        document.getElementById("nomor").textContent = data.nomor;
+      }
+    });
+  </script>
+
+  <style>
+    body {
+      margin: 0;
+      background: #000000;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .judul {
+      font-size: 4vw;
+      font-weight: bold;
+      margin-bottom: 2vh;
+      color: #00e1ff;
+    }
+
+    .layanan {
+      font-size: 3vw;
+      color: #ffde59;
+    }
+
+    .nomor {
+      font-size: 12vw;
+      font-weight: bold;
+      margin-top: 4vh;
+      color: #00ff91;
+    }
+  </style>
+</head>
+<body>
+  <div class="judul">Nomor Antrian Sekarang</div>
+  <div class="layanan">Layanan: <span id="layanan">-</span></div>
+  <div class="nomor" id="nomor">--</div>
+</body>
+</html>
